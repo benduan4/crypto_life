@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-brand">
+        <p class="eyebrow">LIFE SIM / CRYPTO EDITION</p>
+        <h1>Crypto Life</h1>
+      </div>
+      <div class="hero-actions">
+        <button id="new-life" class="primary">New Life</button>
+        <button id="advance-week" class="secondary">Advance 1 Week</button>
+        <button id="advance-two-weeks" class="secondary">Advance 2 Weeks</button>
+        <button id="advance-month" class="secondary">Advance 1 Month</button>
+        <button id="advance-year" class="secondary">Advance 1 Year</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel identity-card">
+        <div class="panel-title-row">
+          <h2>Citizen</h2>
+          <span id="market-badge" class="market-badge neutral">Stable Market</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="label">Name</span>
+            <span id="name" class="value">-</span>
+          </div>
+          <div class="stat">
+            <span class="label">Age</span>
+            <span id="age" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Career</span>
+            <span id="career" class="value">-</span>
+          </div>
+          <div class="stat">
+            <span class="label">Education</span>
+            <span id="education" class="value">-</span>
+          </div>
+          <div class="stat">
+            <span class="label">Health</span>
+            <span id="health" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Risk Appetite</span>
+            <span id="risk" class="value">-</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel networth-panel">
+        <div class="panel-title-row">
+          <h2>Net Worth</h2>
+          <span id="net-worth-trend" class="trend-pill">Fresh start</span>
+        </div>
+        <div class="wealth-figure" id="net-worth">$0</div>
+        <div class="wealth-breakdown">
+          <div>
+            <span class="label">Cash</span>
+            <span id="cash">$0</span>
+          </div>
+          <div>
+            <span class="label">Investments</span>
+            <span id="investments">$0</span>
+          </div>
+          <div>
+            <span class="label">Property</span>
+            <span id="property">$0</span>
+          </div>
+          <div>
+            <span class="label">Debt</span>
+            <span id="debt">$0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel annual-panel">
+        <div class="panel-title-row">
+          <h2>Cash Flow</h2>
+          <span id="yearly-summary" class="mono">Age 0y 0w</span>
+        </div>
+        <div class="annual-grid">
+          <div class="annual-item">
+            <span class="label">Salary</span>
+            <span id="salary">$0</span>
+          </div>
+          <div class="annual-item">
+            <span class="label">Living Costs</span>
+            <span id="expenses">$0</span>
+          </div>
+          <div class="annual-item">
+            <span class="label">Passive Income</span>
+            <span id="passive-income">$0</span>
+          </div>
+          <div class="annual-item">
+            <span class="label">Investment Return</span>
+            <span id="returns">$0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel timeline-panel">
+        <div class="panel-title-row">
+          <h2>Timeline</h2>
+          <span class="mono">Latest at top</span>
+        </div>
+        <div id="log" class="log"></div>
+      </section>
+
+      <section class="accordion-stack">
+        <section class="panel accordion-panel actions-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Decisions</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div id="decision-empty" class="decision-empty">No active decisions right now. Advance time until life forces a choice.</div>
+            <div id="decision-card" class="decision-card hidden">
+              <div class="decision-copy">
+                <div id="decision-title" class="action-title"></div>
+                <div id="decision-body" class="action-copy"></div>
+              </div>
+              <div id="decision-options" class="decision-options"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel accordion-panel markets-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Markets</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div id="market-list" class="market-list"></div>
+          </div>
+        </section>
+
+        <section class="panel accordion-panel portfolio-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Portfolio</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div id="portfolio-list" class="portfolio-list"></div>
+          </div>
+        </section>
+
+        <section class="panel accordion-panel inventory-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>House Inventory</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div id="inventory-list" class="inventory-list"></div>
+          </div>
+        </section>
+
+        <section class="panel accordion-panel trading-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Trading Desk</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div class="trade-help">
+              Deploy cash manually across assets. Orders execute instantly at the current market price.
+            </div>
+            <div id="trade-list" class="trade-list"></div>
+          </div>
+        </section>
+
+        <section class="panel accordion-panel mall-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Shopping Mall</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div class="mall-help">
+              Essentials are required to advance each week once you are an adult. Optional items are for comfort only.
+            </div>
+            <div id="mall-list" class="mall-list"></div>
+          </div>
+        </section>
+
+        <section class="panel accordion-panel gambling-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Gambling</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div class="gambling-help">
+              Take short-term shots with your cash. Gambling is only available from age 18 onward.
+            </div>
+            <div class="gambling-grid">
+              <div class="gambling-controls">
+                <label class="gambling-label" for="gambling-stake">Stake</label>
+                <select id="gambling-stake" class="gambling-select">
+                  <option value="500">$500</option>
+                  <option value="1000">$1,000</option>
+                  <option value="5000">$5,000</option>
+                  <option value="10000">$10,000</option>
+                </select>
+                <div class="gambling-buttons">
+                  <button id="coin-flip" class="secondary">Coin Flip</button>
+                  <button id="slots-spin" class="secondary">Slots</button>
+                  <button id="high-roller" class="secondary">High Roller</button>
+                </div>
+              </div>
+              <div class="gambling-status">
+                <div class="stat">
+                  <span class="label">Last Result</span>
+                  <span id="gambling-result" class="value">No bets yet</span>
+                </div>
+                <div class="stat">
+                  <span class="label">Lifetime Gambling P/L</span>
+                  <span id="gambling-profit" class="value">$0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="shopping-widget" class="shopping-widget">
+    <button id="shopping-toggle" class="shopping-toggle" type="button">
+      <span>Shopping List</span>
+      <span id="shopping-badge" class="shopping-badge">0</span>
+    </button>
+    <div id="shopping-drawer" class="shopping-drawer hidden">
+      <div id="needs-status" class="needs-status">Family handles supplies until adulthood.</div>
+      <div id="needs-list" class="needs-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
