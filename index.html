@@ -26,6 +26,14 @@
     </header>
 
     <main class="dashboard">
+      <section class="panel timeline-panel">
+        <div class="panel-title-row">
+          <h2>Timeline</h2>
+          <span class="mono">Latest at top</span>
+        </div>
+        <div id="log" class="log"></div>
+      </section>
+
       <section class="panel identity-card">
         <div class="panel-title-row">
           <h2>Citizen</h2>
@@ -42,19 +50,33 @@
           </div>
           <div class="stat">
             <span class="label">Career</span>
-            <span id="career" class="value">-</span>
+            <button id="career" class="value stat-button" type="button">-</button>
           </div>
           <div class="stat">
             <span class="label">Education</span>
-            <span id="education" class="value">-</span>
+            <button id="education" class="value stat-button" type="button">-</button>
           </div>
           <div class="stat">
             <span class="label">Health</span>
             <span id="health" class="value">0</span>
+            <div class="meter">
+              <div id="health-fill" class="meter-fill"></div>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="label">Smarts</span>
+            <span id="smarts" class="value">0/100</span>
+            <div class="meter">
+              <div id="smarts-fill" class="meter-fill"></div>
+            </div>
           </div>
           <div class="stat">
             <span class="label">Risk Appetite</span>
             <span id="risk" class="value">-</span>
+          </div>
+          <div class="stat">
+            <span class="label">Pets</span>
+            <span id="pets" class="value">None</span>
           </div>
         </div>
       </section>
@@ -110,49 +132,30 @@
         </div>
       </section>
 
-      <section class="panel timeline-panel">
+      <section class="panel actions-panel">
         <div class="panel-title-row">
-          <h2>Timeline</h2>
-          <span class="mono">Latest at top</span>
+          <h2>Decisions</h2>
+          <span class="mono">Only active when needed</span>
         </div>
-        <div id="log" class="log"></div>
+        <div id="decision-empty" class="decision-empty">No active decisions right now.</div>
+        <div id="decision-card" class="decision-card hidden">
+          <div class="decision-copy">
+            <div id="decision-title" class="action-title"></div>
+            <div id="decision-body" class="action-copy"></div>
+          </div>
+          <div id="decision-options" class="decision-options"></div>
+        </div>
       </section>
 
       <section class="accordion-stack">
-        <section class="panel accordion-panel actions-panel" data-accordion-panel>
-          <button class="accordion-toggle" type="button" data-accordion-toggle>
-            <span>Decisions</span>
-            <span class="mono">Tap to expand</span>
-          </button>
-          <div class="accordion-body hidden">
-            <div id="decision-empty" class="decision-empty">No active decisions right now. Advance time until life forces a choice.</div>
-            <div id="decision-card" class="decision-card hidden">
-              <div class="decision-copy">
-                <div id="decision-title" class="action-title"></div>
-                <div id="decision-body" class="action-copy"></div>
-              </div>
-              <div id="decision-options" class="decision-options"></div>
-            </div>
-          </div>
-        </section>
-
         <section class="panel accordion-panel markets-panel" data-accordion-panel>
           <button class="accordion-toggle" type="button" data-accordion-toggle>
-            <span>Markets</span>
+            <span>Investments and Shares</span>
             <span class="mono">Tap to expand</span>
           </button>
           <div class="accordion-body hidden">
+            <button id="market-sell-all" class="secondary" type="button">Sell All Investments</button>
             <div id="market-list" class="market-list"></div>
-          </div>
-        </section>
-
-        <section class="panel accordion-panel portfolio-panel" data-accordion-panel>
-          <button class="accordion-toggle" type="button" data-accordion-toggle>
-            <span>Portfolio</span>
-            <span class="mono">Tap to expand</span>
-          </button>
-          <div class="accordion-body hidden">
-            <div id="portfolio-list" class="portfolio-list"></div>
           </div>
         </section>
 
@@ -166,16 +169,14 @@
           </div>
         </section>
 
-        <section class="panel accordion-panel trading-panel" data-accordion-panel>
+        <section class="panel accordion-panel pets-panel" data-accordion-panel>
           <button class="accordion-toggle" type="button" data-accordion-toggle>
-            <span>Trading Desk</span>
+            <span>Pet Adopting</span>
             <span class="mono">Tap to expand</span>
           </button>
           <div class="accordion-body hidden">
-            <div class="trade-help">
-              Deploy cash manually across assets. Orders execute instantly at the current market price.
-            </div>
-            <div id="trade-list" class="trade-list"></div>
+            <div id="pet-status" class="decision-empty">No pet actions available right now.</div>
+            <div id="pet-actions" class="pet-actions"></div>
           </div>
         </section>
 
@@ -188,6 +189,7 @@
             <div class="mall-help">
               Essentials are required to advance each week once you are an adult. Optional items are for comfort only.
             </div>
+            <button id="mall-buy-all" class="secondary" type="button">Buy All</button>
             <div id="mall-list" class="mall-list"></div>
           </div>
         </section>
@@ -204,12 +206,7 @@
             <div class="gambling-grid">
               <div class="gambling-controls">
                 <label class="gambling-label" for="gambling-stake">Stake</label>
-                <select id="gambling-stake" class="gambling-select">
-                  <option value="500">$500</option>
-                  <option value="1000">$1,000</option>
-                  <option value="5000">$5,000</option>
-                  <option value="10000">$10,000</option>
-                </select>
+                <input id="gambling-stake" class="gambling-select" type="number" min="1" step="1" value="500">
                 <div class="gambling-buttons">
                   <button id="coin-flip" class="secondary">Coin Flip</button>
                   <button id="slots-spin" class="secondary">Slots</button>
@@ -229,6 +226,28 @@
             </div>
           </div>
         </section>
+
+        <section class="panel accordion-panel library-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Library</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div id="library-status" class="mall-help">You need to be 5+ to go to the library.</div>
+            <div id="library-actions" class="gambling-buttons"></div>
+          </div>
+        </section>
+
+        <section class="panel accordion-panel bank-panel" data-accordion-panel>
+          <button class="accordion-toggle" type="button" data-accordion-toggle>
+            <span>Bank</span>
+            <span class="mono">Tap to expand</span>
+          </button>
+          <div class="accordion-body hidden">
+            <div id="bank-status" class="mall-help">The bank is unavailable right now.</div>
+            <div id="bank-offers" class="education-options"></div>
+          </div>
+        </section>
       </section>
     </main>
   </div>
@@ -241,6 +260,52 @@
     <div id="shopping-drawer" class="shopping-drawer hidden">
       <div id="needs-status" class="needs-status">Family handles supplies until adulthood.</div>
       <div id="needs-list" class="needs-list"></div>
+    </div>
+  </div>
+
+  <div id="education-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="education-modal-title">
+      <div class="panel-title-row">
+        <h2 id="education-modal-title">Education</h2>
+        <button id="education-modal-close" class="secondary modal-close" type="button">Close</button>
+      </div>
+      <div id="education-modal-summary" class="modal-summary"></div>
+      <div id="education-history" class="education-history"></div>
+      <div id="education-options" class="education-options"></div>
+    </div>
+  </div>
+
+  <div id="career-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-career-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="career-modal-title">
+      <div class="panel-title-row">
+        <h2 id="career-modal-title">Career</h2>
+        <button id="career-modal-close" class="secondary modal-close" type="button">Close</button>
+      </div>
+      <div id="career-modal-summary" class="modal-summary"></div>
+      <div id="career-options" class="education-options"></div>
+    </div>
+  </div>
+
+  <div id="coinflip-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-coinflip-close></div>
+    <div class="modal-card coinflip-modal-card" role="dialog" aria-modal="true" aria-labelledby="coinflip-modal-title">
+      <div class="panel-title-row">
+        <h2 id="coinflip-modal-title">Coin Flip</h2>
+        <button id="coinflip-modal-close" class="secondary modal-close" type="button">Close</button>
+      </div>
+      <div id="coinflip-status" class="modal-summary">Choose heads or tails.</div>
+      <div class="coinflip-stage">
+        <div id="coinflip-coin" class="coinflip-coin" data-face="heads">
+          <div class="coinflip-face coinflip-front">Heads</div>
+          <div class="coinflip-face coinflip-back">Tails</div>
+        </div>
+      </div>
+      <div class="gambling-buttons">
+        <button id="coinflip-heads" class="secondary" type="button">Heads</button>
+        <button id="coinflip-tails" class="secondary" type="button">Tails</button>
+      </div>
     </div>
   </div>
 
